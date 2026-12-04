@@ -1,6 +1,5 @@
 const $ = id => document.getElementById(id);
 const safeURL = value => { if (!value) return ''; const url = new URL(value, location.href); if (!['http:', 'https:', 'blob:'].includes(url.protocol)) throw Error('Unsupported URL'); return url.href; };
-let videoURL;
 function loadYouTube(id, caption) {
   const player = document.createElement('iframe');
   player.src = 'https://www.youtube-nocookie.com/embed/' + id;
@@ -17,7 +16,8 @@ function loadYouTube(id, caption) {
   $('video-caption').replaceChildren(caption + ' · ', link);
 }
 
-$('choose-video').addEventListener('click', () => $('video-file').click());
+$('choose-video')?.remove();
+$('video-file')?.remove();
 function loadVideo(src, caption, poster = '') {
   const video = document.createElement('video'); video.controls = true; video.playsInline = true; video.preload = 'metadata'; video.src = safeURL(src);
   if (poster) video.poster = safeURL(poster);
@@ -25,7 +25,6 @@ function loadVideo(src, caption, poster = '') {
   video.addEventListener('error', () => { $('video-caption').textContent = 'Video could not load. Use a browser-compatible MP4 or WebM file.'; });
   $('video-stage').replaceChildren(video); $('video-caption').textContent = caption || 'Local video preview';
 }
-$('video-file').addEventListener('change', event => { const file = event.target.files[0]; if (!file) return; if (videoURL) URL.revokeObjectURL(videoURL); videoURL = URL.createObjectURL(file); loadVideo(videoURL, file.name); });
 try {
   const response = await fetch('content.json'); if (!response.ok) throw Error('Content unavailable'); const content = await response.json();
   if (content.video?.src) loadVideo(content.video.src, content.video.caption, content.video.poster);
