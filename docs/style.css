@@ -73,7 +73,6 @@ tbody th { min-width:135px; }
 tbody tr:nth-child(odd) { background:var(--soft); }
 tbody tr:last-child th,tbody tr:last-child td { border-bottom:0; }
 .outcome { color:#246b43; font-weight:700; }
-.marginal { color:#995100; }
 .status { font-size:14px; color:#526c68; background:#e9f4f1; padding:6px 13px; border-radius:30px; white-space:nowrap; }
 .model-stage,.video-stage { height:400px; background:var(--soft); border:1px solid var(--line); border-radius:8px; display:grid; place-items:center; overflow:hidden; }
 .empty-state { text-align:center; padding:30px; }
